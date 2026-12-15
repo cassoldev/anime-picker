@@ -1,14 +1,15 @@
 import axios from 'axios';
 
+const BASE = 'https://api.tenrai.org/v1/'; // Jikan público acabou em 01/10/2026; Tenrai usa o mesmo formato
 const jikanApi = axios.create({
-  baseURL: 'https://api.jikan.moe/v4/',
+  baseURL: BASE,
   timeout: 5000,
 });
 let controller = null;
 export default {
   // Buscar anime por ID
   getAnimeById(id) {
-    return axios.get(`https://api.jikan.moe/v4/anime/${id}`);
+    return axios.get(`${BASE}anime/${id}`);
   },
 
   // Buscar top animes
@@ -45,12 +46,12 @@ export default {
     if (controller) controller.abort();
     controller = new AbortController();
     
-    return axios.get(`https://api.jikan.moe/v4/anime?q=${query}&sfw&limit=5`, {
+    return axios.get(`${BASE}anime?q=${query}&sfw&limit=5`, {
       signal: controller.signal
     });
   },
 
   getAnimeRecommendations(id) {
-    return axios.get(`https://api.jikan.moe/v4/anime/${id}/recommendations`);
+    return axios.get(`${BASE}anime/${id}/recommendations`);
   }
 };

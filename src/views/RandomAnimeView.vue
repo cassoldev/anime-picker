@@ -37,7 +37,12 @@ const fetchRandomByGenres = async () => {
     isLoading.value = true;
 
     const genreString = selectedGenres.value.join(',');
-    const response = await jikanService.getAnimeByGenre(genreString);
+    let response = await jikanService.getAnimeByGenre(genreString);
+    const lastPage = response.data.pagination?.last_visible_page || 1;
+    if (lastPage > 1) {
+      // sorteia uma página em vez de sempre usar a primeira
+      response = await jikanService.getAnimeByGenre(genreString, 1 + Math.floor(Math.random() * lastPage));
+    }
     const animeList = response.data.data;
 
     if (animeList.length > 0) {
